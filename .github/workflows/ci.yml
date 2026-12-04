@@ -3,13 +3,17 @@ name: ci-cd test
 on: push
 
 jobs:
-  file_listing:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
         uses: actions/checkout@v7
-      - name: List files in the repository
-        run: ls -la
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.25'
+      - name: Run Go lint
+        run: go vet ./...
   go-testing:
     runs-on: ubuntu-latest
     steps:

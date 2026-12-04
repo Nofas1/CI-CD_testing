@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func TestDelete(t *testing.T) {
+func TestDivide(t *testing.T) {
 	tests := []struct {
 		a, b     int
 		expected float64
@@ -18,11 +18,11 @@ func TestDelete(t *testing.T) {
 	}
 	
 	for _, test := range tests {
-		res := delete(test.a, test.b)
+		res := divide(test.a, test.b)
 		if test.expected != res {
-			t.Errorf("delete(%d, %d) = %f; expected %f", test.a, test.b, res, test.expected)
+			t.Errorf("divide(%d, %d) = %f; expected %f", test.a, test.b, res, test.expected)
 		} else {
-			fmt.Printf("delete(%d, %d) = %f; expected %f\n", test.a, test.b, res, test.expected)
+			fmt.Printf("divide(%d, %d) = %f; expected %f\n", test.a, test.b, res, test.expected)
 		}
 	}
 }

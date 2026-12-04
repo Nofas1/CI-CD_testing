@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-func delete(a, b int) float64 {
+func divide(a, b int) float64 {
 	if b == 0 {
 		return 0.0
 	}
@@ -14,6 +14,6 @@ func delete(a, b int) float64 {
 func main() {
 	a, b := 0, 0
 	fmt.Scanf("%d %d", &a, &b)
-	result := delete(a, b)
-	fmt.Println(result)
+	result := divide(a, b)
+	fmt.Printf("%f\n", result)
 }
