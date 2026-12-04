@@ -15,7 +15,7 @@ jobs:
   file_listing:
     runs-on: ubuntu-latest
     steps:
-      - name: Print working directory
-        run: pwd
+      - name: Check out the repository
+        uses: actions/checkout@v7
       - name: List files in the repository
         run: ls -la
