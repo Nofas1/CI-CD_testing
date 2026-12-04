@@ -3,15 +3,6 @@ name: ci-cd test
 on: push
 
 jobs:
-  hello:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Run a one-line script
-        run: echo Hello, world!
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.
   file_listing:
     runs-on: ubuntu-latest
     steps:
@@ -19,3 +10,14 @@ jobs:
         uses: actions/checkout@v7
       - name: List files in the repository
         run: ls -la
+  go-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.25'
+      - name: Run Go tests
+        run: go test ./...
