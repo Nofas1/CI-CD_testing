@@ -12,3 +12,10 @@ jobs:
         run: |
           echo Add other actions to build,
           echo test, and deploy your project.
+  file_listing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print working directory
+        run: pwd
+      - name: List files in the repository
+        run: ls -la
